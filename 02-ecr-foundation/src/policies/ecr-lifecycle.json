@@ -1,0 +1,46 @@
+{
+    "rules": [
+        {
+            "rulePriority": 1,
+            "description": "Keep last 10 release images (v*.*.*)",
+            "selection": {
+                "tagStatus": "tagged",
+                "tagPatternList": [
+                    "v*.*.*"
+                ],
+                "countType": "imageCountMoreThan",
+                "countNumber": 10
+            },
+            "action": {
+                "type": "expire"
+            }
+        },
+        {
+            "rulePriority": 2,
+            "description": "Delete untagged build layers after 1 day",
+            "selection": {
+                "tagStatus": "untagged",
+                "countType": "sinceImagePushed",
+                "countUnit": "days",
+                "countNumber": 1
+            },
+            "action": {
+                "type": "expire"
+            }
+        },
+        {
+            "rulePriority": 10,
+            "description": "Archive any image not pulled in 90 days (compliance retention)",
+            "selection": {
+                "tagStatus": "any",
+                "countType": "sinceImagePulled",
+                "countUnit": "days",
+                "countNumber": 90
+            },
+            "action": {
+                "type": "transition",
+                "targetStorageClass": "archive"
+            }
+        }
+    ]
+}

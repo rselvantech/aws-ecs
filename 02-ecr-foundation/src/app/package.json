@@ -1,0 +1,15 @@
+{
+    "name": "ledger-api",
+    "version": "1.0.0",
+    "description": "FinEdge ledger REST API — demo application",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.21.2"
+    },
+    "engines": {
+        "node": ">=22.0.0"
+    }
+}
